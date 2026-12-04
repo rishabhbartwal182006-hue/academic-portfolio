@@ -41,6 +41,7 @@ export interface ResearchProject {
   techStack: string[];
   evaluation: string[];
   highlights: string[];
+  pipeline: string[];
   competencyIds: string[];
 }
 
@@ -232,6 +233,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
       'AES-256-GCM encryption',
       'Vitest test suites',
     ],
+    pipeline: ['Spatial OCR', 'PDF Scrub', 'Local LLM', 'AES-256-GCM'],
     competencyIds: ['document-intelligence', 'security-systems', 'autonomous-ai'],
   },
   {
@@ -281,6 +283,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
       'Flask / SQLite persistence',
       'Three.js UI',
     ],
+    pipeline: ['fetch() Hook', 'Groq Schema', 'Flask / SQLite', 'Three.js UI'],
     competencyIds: ['autonomous-ai', 'fullstack-dbs'],
   },
   {
@@ -331,6 +334,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
       'Local chunk reranking',
       'Citation-backed voice Q&A',
     ],
+    pipeline: ['faster-whisper', 'ChromaDB', 'Reranker', 'Ollama RAG'],
     competencyIds: ['voice-ai', 'autonomous-ai', 'document-intelligence'],
   },
   {
@@ -380,6 +384,7 @@ export const RESEARCH_PROJECTS: ResearchProject[] = [
       'Open Policy Agent gateway',
       'Hash-chained tamper-proof audit logs',
     ],
+    pipeline: ['DID / VC Auth', 'OPA Gateway', 'Rego Policy', 'SHA-256 Log'],
     competencyIds: ['security-systems', 'autonomous-ai'],
   },
 ];
