@@ -1,28 +1,104 @@
 @import "tailwindcss";
 
-:root {
-  /* Crisp Monochrome Editorial Canvas */
+/* =========================================================
+   THEME 1: OBSIDIAN STUDIO (Jet Black + Cerulean + Rose)
+   ========================================================= */
+:root,
+[data-theme="obsidian"] {
+  --bg-page: #050608;
+  --bg-subtle: #080A0F;
+  --bg-card: #0B0E14;
+  --bg-elevated: #10151F;
+  --bg-nav: rgba(5, 6, 8, 0.88);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(56, 189, 248, 0.3);
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+  --accent: #0A84C1;
+  --accent-strong: #38BDF8;
+  --accent-soft: rgba(14, 165, 233, 0.12);
+  --accent-border: rgba(56, 189, 248, 0.3);
+  --rose: #FF3B8B;
+  --rose-soft: rgba(255, 59, 139, 0.12);
+  --btn-primary-bg: #0A84C1;
+  --btn-primary-text: #FFFFFF;
+  --font-heading: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* =========================================================
+   THEME 2: LINEAR BENTO (Charcoal + Indigo + Emerald)
+   ========================================================= */
+[data-theme="bento"] {
+  --bg-page: #090A0F;
+  --bg-subtle: #0E1017;
+  --bg-card: #12141D;
+  --bg-elevated: #191C28;
+  --bg-nav: rgba(9, 10, 15, 0.86);
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(129, 140, 248, 0.38);
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --accent: #6366F1;
+  --accent-strong: #818CF8;
+  --accent-soft: rgba(99, 102, 241, 0.14);
+  --accent-border: rgba(129, 140, 248, 0.32);
+  --rose: #10B981;
+  --rose-soft: rgba(16, 185, 129, 0.14);
+  --btn-primary-bg: #F4F4F5;
+  --btn-primary-text: #090A0F;
+  --font-heading: 'Plus Jakarta Sans', sans-serif;
+}
+
+/* =========================================================
+   THEME 3: EDITORIAL PAPER (Warm Ivory + Ink + Vermilion)
+   ========================================================= */
+[data-theme="paper"] {
+  --bg-page: #FAF8F5;
+  --bg-subtle: #F3EFEA;
+  --bg-card: #FFFFFF;
+  --bg-elevated: #F5F1EB;
+  --bg-nav: rgba(250, 248, 245, 0.9);
+  --border-subtle: rgba(22, 22, 21, 0.1);
+  --border-strong: rgba(22, 22, 21, 0.25);
+  --text-primary: #161615;
+  --text-secondary: #57534E;
+  --text-muted: #78716C;
+  --accent: #161615;
+  --accent-strong: #161615;
+  --accent-soft: rgba(22, 22, 21, 0.06);
+  --accent-border: rgba(22, 22, 21, 0.22);
+  --rose: #C83E2B;
+  --rose-soft: rgba(200, 62, 43, 0.1);
+  --btn-primary-bg: #161615;
+  --btn-primary-text: #FAF8F5;
+  --font-heading: 'Instrument Serif', Georgia, serif;
+}
+
+/* =========================================================
+   THEME 4: MONOCHROME POSTER (Pure White + Jet + Crimson)
+   ========================================================= */
+[data-theme="poster"] {
   --bg-page: #FFFFFF;
   --bg-subtle: #FAFAFA;
   --bg-card: #FFFFFF;
   --bg-elevated: #F4F4F5;
+  --bg-nav: rgba(255, 255, 255, 0.92);
   --border-subtle: rgba(17, 17, 17, 0.1);
   --border-strong: rgba(17, 17, 17, 0.24);
   --text-primary: #111111;
   --text-secondary: #52525B;
   --text-muted: #71717A;
-
-  /* Signature Editorial Dot Accent */
   --accent: #111111;
   --accent-strong: #111111;
-  --accent-soft: rgba(17, 17, 17, 0.05);
+  --accent-soft: rgba(17, 17, 17, 0.06);
   --accent-border: rgba(17, 17, 17, 0.22);
-
   --rose: #FF3355;
-  --rose-soft: rgba(255, 51, 85, 0.08);
-  --rose-border: rgba(255, 51, 85, 0.3);
-
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --rose-soft: rgba(255, 51, 85, 0.1);
+  --btn-primary-bg: #111111;
+  --btn-primary-text: #FFFFFF;
+  --font-heading: 'Oswald', 'Plus Jakarta Sans', sans-serif;
 }
 
 * {
@@ -44,6 +120,11 @@ body {
   background-color: var(--bg-page);
   color: var(--text-primary);
   overflow-x: clip;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+
+.font-theme-heading {
+  font-family: var(--font-heading);
 }
 
 .font-condensed {
@@ -51,21 +132,26 @@ body {
   letter-spacing: -0.02em;
 }
 
-.font-display {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  letter-spacing: -0.03em;
-}
-
 .font-mono-tech {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+.studio-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
 }
 
-/* Bazil-inspired giant outlined hero typography */
+.studio-panel-hover:hover {
+  border-color: var(--border-strong);
+  background-color: var(--bg-elevated);
+}
+
+.hairline-divider {
+  border-color: var(--border-subtle);
+}
+
 .text-outline-dark {
   color: transparent;
   -webkit-text-stroke: 1.5px #111111;
@@ -73,35 +159,32 @@ body {
 
 .text-outline-white {
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.88);
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
 }
 
-@media (max-width: 640px) {
-  .text-outline-dark {
-    -webkit-text-stroke: 1.1px #111111;
-  }
-  .text-outline-white {
-    -webkit-text-stroke: 1.1px rgba(255, 255, 255, 0.88);
-  }
+/* Obsidian architectural grid */
+.bg-obsidian-grid {
+  background-image:
+    radial-gradient(ellipse 48% 55% at 84% 26%, rgba(255, 59, 139, 0.08), transparent 72%),
+    radial-gradient(ellipse 52% 60% at 14% 18%, rgba(10, 132, 193, 0.11), transparent 74%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 64px 64px, 64px 64px;
 }
 
-.studio-panel {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-card);
-  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+/* Bento spotlight wash */
+.bg-bento-glow {
+  background-image:
+    radial-gradient(ellipse 65% 50% at 50% -10%, rgba(99, 102, 241, 0.18), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 85% 20%, rgba(16, 185, 129, 0.08), transparent 70%);
 }
 
-.studio-panel-hover:hover {
-  border-color: var(--border-strong);
-  background-color: var(--bg-subtle);
+/* Editorial paper subtle grain rule */
+.bg-paper-editorial {
+  background-image: radial-gradient(rgba(22, 22, 21, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-.hairline-divider {
-  border-color: var(--border-subtle);
-}
-
-/* Hide horizontal scrollbar on mobile nav strip */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

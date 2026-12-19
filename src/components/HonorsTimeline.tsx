@@ -27,7 +27,7 @@ export function HonorsTimeline() {
             02 / Competitive Record
           </div>
           <h2
-            className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl"
+            className="mt-1.5 font-theme-heading text-2xl font-bold tracking-tight sm:text-3xl"
             style={{ color: 'var(--text-primary)' }}
           >
             Hackathon Honors
@@ -51,15 +51,15 @@ export function HonorsTimeline() {
                 onClick={() => setActiveFilter(filter.id)}
                 className="inline-flex items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium transition-all cursor-pointer"
                 style={{
-                  backgroundColor: isActive ? '#111111' : '#FFFFFF',
-                  color: isActive ? '#FFFFFF' : 'var(--text-secondary)',
-                  border: `1px solid ${isActive ? '#111111' : 'var(--border-subtle)'}`,
+                  backgroundColor: isActive ? 'var(--btn-primary-bg)' : 'var(--bg-card)',
+                  color: isActive ? 'var(--btn-primary-text)' : 'var(--text-secondary)',
+                  border: `1px solid ${isActive ? 'var(--btn-primary-bg)' : 'var(--border-subtle)'}`,
                 }}
               >
                 <span>{filter.label}</span>
                 <span
                   className="font-mono-tech text-[10px]"
-                  style={{ opacity: isActive ? 0.8 : 0.6 }}
+                  style={{ opacity: isActive ? 0.85 : 0.65 }}
                 >
                   {count}
                 </span>
@@ -69,20 +69,22 @@ export function HonorsTimeline() {
         </div>
       </div>
 
-      {/* Monochrome Chronological Ledger */}
-      <div className="studio-panel mt-6 rounded-lg divide-y divide-black/[0.08]">
-        {filteredHonors.map((honor) => {
+      <div className="studio-panel mt-6 rounded-lg overflow-hidden">
+        {filteredHonors.map((honor, idx) => {
           const isWinner = honor.category === 'winners';
           return (
             <article
               key={honor.id}
-              className="flex flex-col gap-2.5 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 transition-colors hover:bg-zinc-50"
+              className="flex flex-col gap-2.5 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 transition-colors"
+              style={{
+                borderTop: idx > 0 ? '1px solid var(--border-subtle)' : 'none',
+              }}
             >
               <div className="flex items-start gap-3.5 min-w-0">
                 <span
                   className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
                   style={{
-                    backgroundColor: isWinner ? 'var(--rose)' : '#111111',
+                    backgroundColor: isWinner ? 'var(--rose)' : 'var(--accent-strong)',
                   }}
                 />
                 <div className="min-w-0">
@@ -118,7 +120,7 @@ export function HonorsTimeline() {
                   className="rounded px-2 py-0.5 border"
                   style={{
                     borderColor: 'var(--border-subtle)',
-                    backgroundColor: 'var(--bg-subtle)',
+                    backgroundColor: 'var(--bg-elevated)',
                     color: 'var(--text-primary)',
                   }}
                 >

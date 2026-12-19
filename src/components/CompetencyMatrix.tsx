@@ -21,14 +21,13 @@ export function CompetencyMatrix() {
           04 / Technical Specification
         </div>
         <h2
-          className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl"
+          className="mt-1.5 font-theme-heading text-2xl font-bold tracking-tight sm:text-3xl"
           style={{ color: 'var(--text-primary)' }}
         >
           Competency Matrix
         </h2>
       </div>
 
-      {/* Segmented Domain Selector */}
       <div
         className="mt-5 flex flex-wrap gap-1.5"
         role="tablist"
@@ -45,9 +44,9 @@ export function CompetencyMatrix() {
               onClick={() => setActiveTabId(domain.id)}
               className="inline-flex items-center gap-2 rounded px-3 py-2 text-xs font-medium transition-all cursor-pointer"
               style={{
-                backgroundColor: isActive ? '#111111' : '#FFFFFF',
-                color: isActive ? '#FFFFFF' : 'var(--text-secondary)',
-                border: `1px solid ${isActive ? '#111111' : 'var(--border-subtle)'}`,
+                backgroundColor: isActive ? 'var(--btn-primary-bg)' : 'var(--bg-card)',
+                color: isActive ? 'var(--btn-primary-text)' : 'var(--text-secondary)',
+                border: `1px solid ${isActive ? 'var(--btn-primary-bg)' : 'var(--border-subtle)'}`,
               }}
             >
               <span
@@ -62,7 +61,6 @@ export function CompetencyMatrix() {
         })}
       </div>
 
-      {/* Divided 2-Pane Specification Sheet */}
       <div className="studio-panel mt-4 rounded-lg overflow-hidden">
         <div
           className="border-b px-5 py-3.5 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"
@@ -79,13 +77,15 @@ export function CompetencyMatrix() {
           </span>
         </div>
 
-        <div className="grid lg:grid-cols-3 lg:divide-x divide-y lg:divide-y-0 divide-black/[0.08]">
-          {/* Capabilities Grid */}
-          <div className="lg:col-span-2 divide-y divide-black/[0.08]">
+        <div className="grid lg:grid-cols-3">
+          <div className="lg:col-span-2">
             {activeDomain.skills.map((skill, idx) => (
               <div
                 key={skill.name}
                 className="flex flex-col gap-1 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between"
+                style={{
+                  borderTop: idx > 0 ? '1px solid var(--border-subtle)' : 'none',
+                }}
               >
                 <div className="flex items-center gap-3">
                   <span
@@ -111,8 +111,13 @@ export function CompetencyMatrix() {
             ))}
           </div>
 
-          {/* Applied Systems Column */}
-          <div className="p-5" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+          <div
+            className="p-5 border-t lg:border-t-0 lg:border-l"
+            style={{
+              backgroundColor: 'var(--bg-subtle)',
+              borderColor: 'var(--border-subtle)',
+            }}
+          >
             <div
               className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest"
               style={{ color: 'var(--rose)' }}
@@ -125,7 +130,7 @@ export function CompetencyMatrix() {
                   key={project.id}
                   className="rounded border px-3 py-2.5"
                   style={{
-                    backgroundColor: '#FFFFFF',
+                    backgroundColor: 'var(--bg-card)',
                     borderColor: 'var(--border-subtle)',
                   }}
                 >
