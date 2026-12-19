@@ -50,35 +50,35 @@ export function App() {
               <span className="font-semibold text-[#111111]">Rishabh</span> and I am an
             </p>
 
-            {/* Layered Giant Typography + Centered B&W Portrait */}
-            <div className="relative mt-4 sm:mt-6 flex flex-col items-center justify-center">
+            {/* Layered Giant Typography + Centered Transparent B&W Cutout */}
+            <div className="relative mt-4 sm:mt-8 flex flex-col items-center justify-center">
               {/* Background Solid + Outlined Typography */}
               <div
                 aria-hidden="true"
-                className="relative z-0 flex flex-col items-center text-center select-none pointer-events-none leading-[0.9]"
+                className="relative z-0 flex flex-col items-center text-center select-none pointer-events-none leading-[0.88]"
               >
-                <span className="font-condensed text-[3.4rem] sm:text-[6.2rem] md:text-[8rem] lg:text-[9.2rem] font-bold uppercase tracking-tight text-[#111111]">
+                <span className="font-condensed text-[3.5rem] sm:text-[6.4rem] md:text-[8.4rem] lg:text-[9.6rem] font-bold uppercase tracking-tight text-[#111111]">
                   AI Systems
                 </span>
-                <span className="font-condensed text-[3.4rem] sm:text-[6.2rem] md:text-[8rem] lg:text-[9.2rem] font-bold uppercase tracking-tight text-outline-dark">
+                <span className="font-condensed text-[3.5rem] sm:text-[6.4rem] md:text-[8.4rem] lg:text-[9.6rem] font-bold uppercase tracking-tight text-outline-dark">
                   &amp; Researcher
                 </span>
               </div>
 
-              {/* Centered B&W Portrait Overlapping Typography */}
-              <div className="relative z-10 -mt-12 sm:-mt-28 md:-mt-36 lg:-mt-44 w-56 sm:w-72 md:w-80 lg:w-[340px]">
-                <div className="relative overflow-hidden rounded-t-2xl">
+              {/* Centered Transparent Cutout Portrait Overlapping Typography */}
+              <div className="relative z-10 -mt-14 sm:-mt-32 md:-mt-44 lg:-mt-52 w-56 sm:w-72 md:w-80 lg:w-[360px]">
+                <div className="relative">
                   <img
                     src={PROFILE.photo}
                     alt={PROFILE.name}
-                    className="w-full h-64 sm:h-80 md:h-[360px] object-cover object-top grayscale contrast-110"
+                    className="w-full h-auto object-contain grayscale contrast-105"
                   />
                   {/* Smooth studio fade into pure white canvas at bottom */}
                   <div
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-20 sm:h-24"
                     style={{
                       background:
-                        'linear-gradient(to top, #FFFFFF 8%, rgba(255,255,255,0.75) 45%, transparent 100%)',
+                        'linear-gradient(to top, #FFFFFF 10%, rgba(255,255,255,0.75) 48%, transparent 100%)',
                     }}
                   />
                 </div>
@@ -87,9 +87,9 @@ export function App() {
               {/* White-Stroked Editorial Overlay Text (visible on sm+ over portrait) */}
               <div
                 aria-hidden="true"
-                className="hidden sm:flex pointer-events-none select-none absolute inset-x-0 top-0 z-20 flex-col items-center text-center leading-[0.9] mix-blend-normal"
+                className="hidden sm:flex pointer-events-none select-none absolute inset-x-0 top-0 z-20 flex-col items-center text-center leading-[0.88]"
               >
-                <span className="font-condensed text-[6.2rem] md:text-[8rem] lg:text-[9.2rem] font-bold uppercase tracking-tight text-outline-white opacity-55">
+                <span className="font-condensed text-[6.4rem] md:text-[8.4rem] lg:text-[9.6rem] font-bold uppercase tracking-tight text-outline-white opacity-70">
                   AI Systems
                 </span>
               </div>
