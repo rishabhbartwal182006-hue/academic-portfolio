@@ -6,7 +6,6 @@ import {
   Download,
   ExternalLink,
   Mail,
-  MapPin,
 } from 'lucide-react';
 import { CompetencyMatrix } from './components/CompetencyMatrix';
 import { HonorsTimeline } from './components/HonorsTimeline';
@@ -38,159 +37,151 @@ export function App() {
   }, [showToast]);
 
   return (
-    <div id="top" className="min-h-dvh flex flex-col">
+    <div id="top" className="min-h-dvh flex flex-col bg-white text-[#111111]">
       <Navbar onCopyEmail={handleCopyEmail} />
 
-      <main className="flex-1 pt-[88px] md:pt-[57px]">
-        {/* Editorial Hero Masthead */}
-        <section className="hero-atmosphere border-b hairline-divider">
-          <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-20">
-            <div className="flex flex-col gap-10 sm:flex-row sm:items-center sm:justify-between">
-              {/* Portrait with precision corner registration ticks */}
-              <div className="order-1 sm:order-2 mx-auto shrink-0 sm:mx-0">
-                <div className="portrait-shell rounded-lg">
-                  <span className="portrait-tick portrait-tick-tl" />
-                  <span className="portrait-tick portrait-tick-tr" />
-                  <span className="portrait-tick portrait-tick-bl" />
-                  <span className="portrait-tick portrait-tick-br" />
+      <main className="flex-1 pt-[92px] md:pt-[60px]">
+        {/* Bazil-Inspired Monochrome Editorial Hero */}
+        <section className="relative border-b hairline-divider bg-white overflow-hidden">
+          <div className="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-8 sm:pt-14 sm:pb-16">
+            {/* Greeting Line */}
+            <p className="text-center text-sm sm:text-base font-medium text-zinc-600">
+              👋, my name is{' '}
+              <span className="font-semibold text-[#111111]">Rishabh</span> and I am an
+            </p>
+
+            {/* Layered Giant Typography + Centered B&W Portrait */}
+            <div className="relative mt-4 sm:mt-6 flex flex-col items-center justify-center">
+              {/* Background Solid + Outlined Typography */}
+              <div
+                aria-hidden="true"
+                className="relative z-0 flex flex-col items-center text-center select-none pointer-events-none leading-[0.9]"
+              >
+                <span className="font-condensed text-[3.4rem] sm:text-[6.2rem] md:text-[8rem] lg:text-[9.2rem] font-bold uppercase tracking-tight text-[#111111]">
+                  AI Systems
+                </span>
+                <span className="font-condensed text-[3.4rem] sm:text-[6.2rem] md:text-[8rem] lg:text-[9.2rem] font-bold uppercase tracking-tight text-outline-dark">
+                  &amp; Researcher
+                </span>
+              </div>
+
+              {/* Centered B&W Portrait Overlapping Typography */}
+              <div className="relative z-10 -mt-12 sm:-mt-28 md:-mt-36 lg:-mt-44 w-56 sm:w-72 md:w-80 lg:w-[340px]">
+                <div className="relative overflow-hidden rounded-t-2xl">
                   <img
                     src={PROFILE.photo}
                     alt={PROFILE.name}
-                    className="h-40 w-40 rounded object-cover object-top sm:h-48 sm:w-48 lg:h-56 lg:w-56"
+                    className="w-full h-64 sm:h-80 md:h-[360px] object-cover object-top grayscale contrast-110"
                   />
+                  {/* Smooth studio fade into pure white canvas at bottom */}
                   <div
-                    className="mt-1.5 flex items-center justify-between px-1.5 py-1 font-mono-tech text-[10px]"
-                    style={{ color: 'var(--text-muted)' }}
-                  >
-                    <span>UIT • DEHRADUN</span>
-                    <span style={{ color: 'var(--rose)' }}>2024—2028</span>
-                  </div>
+                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
+                    style={{
+                      background:
+                        'linear-gradient(to top, #FFFFFF 8%, rgba(255,255,255,0.75) 45%, transparent 100%)',
+                    }}
+                  />
                 </div>
               </div>
 
-              {/* Left Masthead */}
-              <div className="order-2 sm:order-1 flex-1 min-w-0 text-center sm:text-left">
-                <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start font-mono-tech text-[11px]">
-                  <span
-                    className="inline-flex items-center gap-1.5"
-                    style={{ color: 'var(--accent-strong)' }}
-                  >
-                    <MapPin className="h-3 w-3" />
-                    {PROFILE.location}
-                  </span>
-                  <span style={{ color: 'var(--text-muted)' }}>/</span>
-                  <span className="inline-flex items-center gap-1.5" style={{ color: 'var(--rose)' }}>
-                    <span
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{ backgroundColor: 'var(--rose)' }}
-                    />
-                    TOP 1% ACADEMIC STANDING
-                  </span>
-                </div>
-
-                <h1
-                  className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
-                  style={{ color: 'var(--text-primary)' }}
-                >
-                  {PROFILE.name}
-                </h1>
-                <p
-                  className="mt-3 text-sm font-medium sm:text-base"
-                  style={{ color: 'var(--accent-strong)' }}
-                >
-                  {PROFILE.title}
-                </p>
-                <p
-                  className="mx-auto mt-3 max-w-xl text-sm leading-relaxed sm:mx-0"
-                  style={{ color: 'var(--text-secondary)' }}
-                >
-                  {PROFILE.researchFocus}
-                </p>
-
-                {/* Action Row */}
-                <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
-                  <a
-                    href={PROFILE.cvPath}
-                    download={PROFILE.cvFilename}
-                    className="inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-semibold tracking-wide transition-opacity hover:opacity-90"
-                    style={{
-                      backgroundColor: 'var(--accent)',
-                      color: '#FFFFFF',
-                    }}
-                  >
-                    <Download className="h-3.5 w-3.5" />
-                    <span>Download CV (PDF)</span>
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-medium transition-colors hover:border-white/25 cursor-pointer"
-                    style={{
-                      backgroundColor: 'var(--bg-card)',
-                      border: '1px solid var(--border-subtle)',
-                      color: 'var(--text-primary)',
-                    }}
-                  >
-                    <Copy className="h-3.5 w-3.5" style={{ color: 'var(--rose)' }} />
-                    <span>Copy Email</span>
-                  </button>
-
-                  <a
-                    href={PROFILE.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded px-3.5 py-2.5 text-xs font-medium transition-colors hover:border-white/25"
-                    style={{
-                      backgroundColor: 'var(--bg-card)',
-                      border: '1px solid var(--border-subtle)',
-                      color: 'var(--text-secondary)',
-                    }}
-                  >
-                    <span>GitHub</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-
-                  <a
-                    href={PROFILE.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded px-3.5 py-2.5 text-xs font-medium transition-colors hover:border-white/25"
-                    style={{
-                      backgroundColor: 'var(--bg-card)',
-                      border: '1px solid var(--border-subtle)',
-                      color: 'var(--text-secondary)',
-                    }}
-                  >
-                    <span>LinkedIn</span>
-                    <ExternalLink className="h-3 w-3" />
-                  </a>
-                </div>
+              {/* White-Stroked Editorial Overlay Text (visible on sm+ over portrait) */}
+              <div
+                aria-hidden="true"
+                className="hidden sm:flex pointer-events-none select-none absolute inset-x-0 top-0 z-20 flex-col items-center text-center leading-[0.9] mix-blend-normal"
+              >
+                <span className="font-condensed text-[6.2rem] md:text-[8rem] lg:text-[9.2rem] font-bold uppercase tracking-tight text-outline-white opacity-55">
+                  AI Systems
+                </span>
               </div>
             </div>
 
-            {/* Unified Hairline Academic Ledger */}
-            <div className="studio-panel mt-10 rounded-lg grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.06]">
+            {/* Bottom Hero Bar: Location (left), Dual CTAs (center), Credentials (right) */}
+            <div className="relative z-20 mt-4 sm:-mt-6 grid items-center gap-6 md:grid-cols-3">
+              <div className="text-center md:text-left">
+                <p className="text-sm font-medium text-zinc-700">
+                  based in <span className="font-semibold text-[#111111]">Dehradun, India.</span>
+                </p>
+                <p className="mt-0.5 font-mono-tech text-[11px] text-zinc-500">
+                  B.Tech CSE (2024–2028) • CGPA 9.75 / 10.0
+                </p>
+              </div>
+
+              {/* Bazil-style Dual Action Buttons */}
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                <a
+                  href={PROFILE.cvPath}
+                  download={PROFILE.cvFilename}
+                  className="inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-semibold transition-opacity hover:opacity-85"
+                  style={{ backgroundColor: '#111111', color: '#FFFFFF' }}
+                >
+                  <Download className="h-3.5 w-3.5" />
+                  <span>Download CV (PDF)</span>
+                </a>
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-2 rounded border px-4 py-2.5 text-xs font-semibold transition-colors hover:bg-zinc-100 cursor-pointer"
+                  style={{
+                    borderColor: '#111111',
+                    color: '#111111',
+                    backgroundColor: '#FFFFFF',
+                  }}
+                >
+                  <Copy className="h-3.5 w-3.5" style={{ color: 'var(--rose)' }} />
+                  <span>Copy Email</span>
+                </button>
+              </div>
+
+              {/* Subtle Monochrome Credential Marks */}
+              <div className="flex flex-wrap items-center justify-center md:justify-end gap-x-4 gap-y-1 font-mono-tech text-[11px] uppercase tracking-wider text-zinc-400">
+                <span>MLH Winner</span>
+                <span>GEHU 1st</span>
+                <span>HIAL Finalist</span>
+              </div>
+            </div>
+
+            {/* Secondary Links + Unified 4-Cell Academic Ledger */}
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-zinc-500">
+              <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[#111111] transition-colors"
+              >
+                <span>GitHub</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <span className="text-zinc-300">/</span>
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 hover:text-[#111111] transition-colors"
+              >
+                <span>LinkedIn</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+              <span className="text-zinc-300">/</span>
+              <span className="font-mono-tech text-[11px] text-zinc-500">{PROFILE.email}</span>
+            </div>
+
+            <div className="studio-panel mt-8 rounded-lg grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-black/[0.08]">
               {PROFILE.statStrip.map((stat, idx) => (
                 <div key={stat.label} className="px-4 py-4 sm:px-5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span
-                      className="font-mono-tech text-[10px] uppercase tracking-wider"
-                      style={{ color: idx % 2 === 0 ? 'var(--accent-strong)' : 'var(--rose)' }}
-                    >
-                      {stat.monoBadge}
-                    </span>
-                  </div>
+                  <span
+                    className="font-mono-tech text-[10px] uppercase tracking-wider"
+                    style={{ color: idx === 1 ? 'var(--rose)' : 'var(--text-muted)' }}
+                  >
+                    {stat.monoBadge}
+                  </span>
                   <div
-                    className="mt-1.5 font-mono-tech text-xl font-semibold sm:text-2xl tabular-nums"
+                    className="mt-1 font-mono-tech text-xl font-semibold sm:text-2xl tabular-nums"
                     style={{ color: 'var(--text-primary)' }}
                   >
                     {stat.value}
                   </div>
-                  <div
-                    className="mt-0.5 text-xs"
-                    style={{ color: 'var(--text-secondary)' }}
-                  >
+                  <div className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
                     {stat.label}
                   </div>
                 </div>
@@ -199,25 +190,26 @@ export function App() {
           </div>
         </section>
 
-        <div className="mx-auto max-w-5xl space-y-20 px-4 py-14 sm:px-6 sm:py-16">
+        {/* Main Content Sections */}
+        <div className="mx-auto max-w-6xl space-y-20 px-4 py-14 sm:px-8 sm:py-16">
           {/* 01 / Education */}
           <section id="education" className="scroll-mt-24">
             <div className="border-b hairline-divider pb-5">
               <div
                 className="font-mono-tech text-[11px] uppercase tracking-widest"
-                style={{ color: 'var(--accent-strong)' }}
+                style={{ color: 'var(--text-muted)' }}
               >
                 01 / Academic Standing
               </div>
               <h2
-                className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl"
+                className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl"
                 style={{ color: 'var(--text-primary)' }}
               >
                 Education
               </h2>
             </div>
 
-            <div className="studio-panel mt-6 rounded-lg divide-y divide-white/[0.06]">
+            <div className="studio-panel mt-6 rounded-lg divide-y divide-black/[0.08]">
               {EDUCATION.map((edu, idx) => (
                 <article
                   key={edu.id}
@@ -261,9 +253,9 @@ export function App() {
                     <span
                       className="font-mono-tech inline-block rounded border px-3 py-1.5 text-xs font-medium"
                       style={{
-                        backgroundColor: 'var(--bg-elevated)',
-                        borderColor: idx === 0 ? 'var(--accent-border)' : 'var(--border-subtle)',
-                        color: idx === 0 ? 'var(--accent-strong)' : 'var(--text-primary)',
+                        backgroundColor: idx === 0 ? '#111111' : 'var(--bg-subtle)',
+                        borderColor: idx === 0 ? '#111111' : 'var(--border-subtle)',
+                        color: idx === 0 ? '#FFFFFF' : 'var(--text-primary)',
                       }}
                     >
                       {edu.metric}
@@ -282,12 +274,12 @@ export function App() {
             <div className="border-b hairline-divider pb-5">
               <div
                 className="font-mono-tech text-[11px] uppercase tracking-widest"
-                style={{ color: 'var(--accent-strong)' }}
+                style={{ color: 'var(--text-muted)' }}
               >
                 03 / Engineered Systems
               </div>
               <h2
-                className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl"
+                className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl"
                 style={{ color: 'var(--text-primary)' }}
               >
                 Research &amp; AI Systems
@@ -311,9 +303,9 @@ export function App() {
                       <span
                         className="font-mono-tech rounded px-2 py-0.5 text-[10px] uppercase tracking-wider"
                         style={{
-                          backgroundColor: 'var(--accent-soft)',
-                          color: 'var(--accent-strong)',
-                          border: '1px solid var(--accent-border)',
+                          backgroundColor: 'var(--bg-elevated)',
+                          color: 'var(--text-primary)',
+                          border: '1px solid var(--border-subtle)',
                         }}
                       >
                         {project.domain}
@@ -321,7 +313,7 @@ export function App() {
                     </div>
 
                     <h3
-                      className="mt-4 text-xl font-bold tracking-tight"
+                      className="mt-4 font-display text-xl font-bold tracking-tight"
                       style={{ color: 'var(--text-primary)' }}
                     >
                       {project.title}
@@ -343,7 +335,7 @@ export function App() {
                     <div
                       className="mt-4 rounded border px-3 py-2.5"
                       style={{
-                        backgroundColor: 'var(--bg-page)',
+                        backgroundColor: 'var(--bg-subtle)',
                         borderColor: 'var(--border-subtle)',
                       }}
                     >
@@ -356,11 +348,13 @@ export function App() {
                       <div className="flex flex-wrap items-center gap-1.5 font-mono-tech text-[11px]">
                         {project.pipeline.map((step, sIdx) => (
                           <span key={step} className="inline-flex items-center gap-1.5">
-                            <span style={{ color: 'var(--text-primary)' }}>{step}</span>
+                            <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                              {step}
+                            </span>
                             {sIdx < project.pipeline.length - 1 && (
                               <ArrowRight
                                 className="h-3 w-3 shrink-0"
-                                style={{ color: sIdx === 1 ? 'var(--rose)' : 'var(--accent-strong)' }}
+                                style={{ color: sIdx === 1 ? 'var(--rose)' : '#111111' }}
                               />
                             )}
                           </span>
@@ -378,7 +372,7 @@ export function App() {
                         key={tech}
                         className="font-mono-tech rounded px-2 py-0.5 text-[10px]"
                         style={{
-                          backgroundColor: 'var(--bg-elevated)',
+                          backgroundColor: 'var(--bg-subtle)',
                           border: '1px solid var(--border-subtle)',
                           color: 'var(--text-secondary)',
                         }}
@@ -400,12 +394,12 @@ export function App() {
             <div className="border-b hairline-divider pb-5">
               <div
                 className="font-mono-tech text-[11px] uppercase tracking-widest"
-                style={{ color: 'var(--accent-strong)' }}
+                style={{ color: 'var(--text-muted)' }}
               >
                 05 / Engineering &amp; Pedagogy
               </div>
               <h2
-                className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl"
+                className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl"
                 style={{ color: 'var(--text-primary)' }}
               >
                 Experience &amp; Teaching
@@ -420,8 +414,8 @@ export function App() {
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
-                      className="font-mono-tech text-xs font-medium"
-                      style={{ color: idx === 0 ? 'var(--accent-strong)' : 'var(--rose)' }}
+                      className="font-mono-tech text-xs font-semibold"
+                      style={{ color: idx === 0 ? '#111111' : 'var(--rose)' }}
                     >
                       {exp.organization}
                     </span>
@@ -458,7 +452,7 @@ export function App() {
                       >
                         <Check
                           className="mt-0.5 h-3.5 w-3.5 shrink-0"
-                          style={{ color: idx === 0 ? 'var(--accent-strong)' : 'var(--rose)' }}
+                          style={{ color: idx === 0 ? '#111111' : 'var(--rose)' }}
                         />
                         <span>{item}</span>
                       </li>
@@ -472,10 +466,10 @@ export function App() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t hairline-divider" style={{ backgroundColor: 'var(--bg-card)' }}>
-        <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <footer className="border-t hairline-divider bg-[#FAFAFA]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <div className="text-xs break-all sm:break-normal" style={{ color: 'var(--text-secondary)' }}>
-            <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+            <span className="font-semibold text-[#111111]">
               {PROFILE.name}
             </span>{' '}
             • <span className="font-mono-tech">{PROFILE.email}</span>
@@ -485,10 +479,9 @@ export function App() {
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="inline-flex items-center gap-1.5 rounded px-2.5 py-1.5 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded border px-2.5 py-1.5 bg-white hover:bg-zinc-100 cursor-pointer"
               style={{
-                backgroundColor: 'var(--bg-elevated)',
-                border: '1px solid var(--border-subtle)',
+                borderColor: 'var(--border-subtle)',
                 color: 'var(--text-primary)',
               }}
             >
@@ -499,10 +492,9 @@ export function App() {
               href={PROFILE.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded px-2.5 py-1.5"
+              className="inline-flex items-center gap-1 rounded border px-2.5 py-1.5 bg-white hover:bg-zinc-100"
               style={{
-                backgroundColor: 'var(--bg-elevated)',
-                border: '1px solid var(--border-subtle)',
+                borderColor: 'var(--border-subtle)',
                 color: 'var(--text-secondary)',
               }}
             >
@@ -513,10 +505,9 @@ export function App() {
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded px-2.5 py-1.5"
+              className="inline-flex items-center gap-1 rounded border px-2.5 py-1.5 bg-white hover:bg-zinc-100"
               style={{
-                backgroundColor: 'var(--bg-elevated)',
-                border: '1px solid var(--border-subtle)',
+                borderColor: 'var(--border-subtle)',
                 color: 'var(--text-secondary)',
               }}
             >
@@ -533,9 +524,8 @@ export function App() {
           aria-live="polite"
           className="fixed bottom-4 right-4 left-4 sm:left-auto z-50 flex items-center justify-center sm:justify-start gap-2 rounded px-3.5 py-2.5 text-xs font-medium shadow-lg"
           style={{
-            backgroundColor: 'var(--bg-card)',
-            border: '1px solid var(--accent-border)',
-            color: 'var(--text-primary)',
+            backgroundColor: '#111111',
+            color: '#FFFFFF',
           }}
         >
           <Check className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--rose)' }} />

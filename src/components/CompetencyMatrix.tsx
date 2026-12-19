@@ -16,12 +16,12 @@ export function CompetencyMatrix() {
       <div className="border-b hairline-divider pb-5">
         <div
           className="font-mono-tech text-[11px] uppercase tracking-widest"
-          style={{ color: 'var(--accent-strong)' }}
+          style={{ color: 'var(--text-muted)' }}
         >
           04 / Technical Specification
         </div>
         <h2
-          className="mt-1.5 text-2xl font-bold tracking-tight sm:text-3xl"
+          className="mt-1.5 font-display text-2xl font-bold tracking-tight sm:text-3xl"
           style={{ color: 'var(--text-primary)' }}
         >
           Competency Matrix
@@ -45,9 +45,9 @@ export function CompetencyMatrix() {
               onClick={() => setActiveTabId(domain.id)}
               className="inline-flex items-center gap-2 rounded px-3 py-2 text-xs font-medium transition-all cursor-pointer"
               style={{
-                backgroundColor: isActive ? 'var(--bg-elevated)' : 'var(--bg-card)',
-                color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-                border: `1px solid ${isActive ? 'var(--accent-border)' : 'var(--border-subtle)'}`,
+                backgroundColor: isActive ? '#111111' : '#FFFFFF',
+                color: isActive ? '#FFFFFF' : 'var(--text-secondary)',
+                border: `1px solid ${isActive ? '#111111' : 'var(--border-subtle)'}`,
               }}
             >
               <span
@@ -68,10 +68,10 @@ export function CompetencyMatrix() {
           className="border-b px-5 py-3.5 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"
           style={{
             borderColor: 'var(--border-subtle)',
-            backgroundColor: 'var(--bg-elevated)',
+            backgroundColor: 'var(--bg-subtle)',
           }}
         >
-          <span className="text-xs sm:text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
+          <span className="text-xs sm:text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
             {activeDomain.label}
           </span>
           <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -79,9 +79,9 @@ export function CompetencyMatrix() {
           </span>
         </div>
 
-        <div className="grid lg:grid-cols-3 lg:divide-x divide-y lg:divide-y-0 divide-white/[0.06]">
+        <div className="grid lg:grid-cols-3 lg:divide-x divide-y lg:divide-y-0 divide-black/[0.08]">
           {/* Capabilities Grid */}
-          <div className="lg:col-span-2 divide-y divide-white/[0.06]">
+          <div className="lg:col-span-2 divide-y divide-black/[0.08]">
             {activeDomain.skills.map((skill, idx) => (
               <div
                 key={skill.name}
@@ -103,7 +103,7 @@ export function CompetencyMatrix() {
                 </div>
                 <span
                   className="pl-6 sm:pl-0 font-mono-tech text-xs"
-                  style={{ color: 'var(--accent-strong)' }}
+                  style={{ color: 'var(--text-secondary)' }}
                 >
                   {skill.focus}
                 </span>
@@ -112,7 +112,7 @@ export function CompetencyMatrix() {
           </div>
 
           {/* Applied Systems Column */}
-          <div className="p-5" style={{ backgroundColor: 'rgba(255, 255, 255, 0.01)' }}>
+          <div className="p-5" style={{ backgroundColor: 'var(--bg-subtle)' }}>
             <div
               className="font-mono-tech text-[10px] font-semibold uppercase tracking-widest"
               style={{ color: 'var(--rose)' }}
@@ -125,7 +125,7 @@ export function CompetencyMatrix() {
                   key={project.id}
                   className="rounded border px-3 py-2.5"
                   style={{
-                    backgroundColor: 'var(--bg-elevated)',
+                    backgroundColor: '#FFFFFF',
                     borderColor: 'var(--border-subtle)',
                   }}
                 >

@@ -69,7 +69,7 @@ export const PROFILE = {
   email: 'rishabhbartwal182006@gmail.com',
   github: 'https://github.com/rishabhbartwal182006-hue',
   linkedin: 'https://linkedin.com/in/rishabh-bartwal-812423381',
-  photo: '/rishabh-portrait.webp',
+  photo: '/rishabh-bw.jpg',
   cvPath: '/Rishabh_Bartwal_CV.pdf',
   cvFilename: 'Rishabh_Bartwal_CV.pdf',
   researchFocus:
