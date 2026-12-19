@@ -71,7 +71,7 @@ export function App() {
                   <img
                     src={PROFILE.photo}
                     alt={PROFILE.name}
-                    className="w-full h-auto object-contain grayscale contrast-105"
+                    className="w-full h-auto object-contain contrast-105"
                   />
                   {/* Smooth studio fade into pure white canvas at bottom */}
                   <div
